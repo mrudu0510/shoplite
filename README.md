@@ -50,7 +50,7 @@ column says where the value comes from once ShopLite runs in Kubernetes. Locally
 | Variable | Default | In Kubernetes |
 |---|---|---|
 | `SERVICE_NAME` | required: one of the six | ConfigMap |
-| `SERVICE_VERSION` | gateway 3.1.0, auth 1.2.0, catalog 2.3.0, order 2.0.1, payment 1.4.0, inventory 1.7.0 | **The image's own `ENV`. Do not set it in a manifest** (see Images) |
+| `SERVICE_VERSION` | gateway 3.1.0, auth 1.2.0, catalog 2.3.0, order 2.0.1, payment 1.4.0, inventory 1.8.0 | **The image's own `ENV`. Do not set it in a manifest** (see Images) |
 | `POD_NAME` | hostname | downward API |
 | `POD_NAMESPACE` | empty | downward API |
 | `LOG_LEVEL` | `INFO` | ConfigMap |
@@ -197,7 +197,7 @@ make shoplite-images LOAD=1    # also import them into the kind cluster "roottra
 
 | Image tag | Notes |
 |---|---|
-| `shoplite:gateway-3.1.0`, `auth-1.2.0`, `catalog-2.3.0`, `order-2.0.1`, `payment-1.4.0`, `inventory-1.7.0` | the default versions |
+| `shoplite:gateway-3.1.0`, `auth-1.2.0`, `catalog-2.3.0`, `order-2.0.1`, `payment-1.4.0`, `inventory-1.8.0` | the default versions |
 | `shoplite:catalog-2.3.1` | behaves exactly like 2.3.0 |
 
 **For whoever deploys these:** `SERVICE_VERSION` must come only from the image. Do not put it in a

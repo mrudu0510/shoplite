@@ -14,7 +14,7 @@ DEFAULT_VERSIONS: dict[str, str] = {
     "catalog": "2.3.0",
     "order": "2.0.1",
     "payment": "1.4.0",
-    "inventory": "1.7.0",
+    "inventory": "1.8.0",
 }
 
 

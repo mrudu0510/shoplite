@@ -240,7 +240,7 @@ def attribute_keys(spans):
 def test_database_spans_never_carry_sql(observe):
     runtime_state.update(query_delay_s=0.01)
     client, pool, spans, _ = observe(
-        "inventory", lambda sql, params: [(2499,)] if sql.startswith("UPDATE") else []
+        "inventory", lambda sql, params: [(2499, 0)] if sql.startswith("UPDATE") else []
     )
 
     body = {"sku": "ELE-001", "quantity": 1}

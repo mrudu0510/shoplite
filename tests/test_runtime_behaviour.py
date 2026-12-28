@@ -34,7 +34,7 @@ def test_charge_outcome_follows_error_rate(start, errors, rate, status):
 
 @pytest.mark.parametrize("delay", [0.0, 0.8])
 def test_reserve_sleeps_in_the_database_before_updating(start, delay):
-    client, pool = start("inventory", lambda sql, params: [(2499,)])
+    client, pool = start("inventory", lambda sql, params: [(2499, 0)])
     runtime_state.update(query_delay_s=delay)
     assert client.post("/reserve", json={"sku": "ELE-001", "quantity": 1}).status_code == 200
     statements = [sql for sql, _ in pool.statements]

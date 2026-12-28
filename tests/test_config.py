@@ -60,7 +60,7 @@ def test_default_versions_are_the_baseline_release():
         "catalog": "2.3.0",
         "order": "2.0.1",
         "payment": "1.4.0",
-        "inventory": "1.7.0",
+        "inventory": "1.8.0",
     }
 
 

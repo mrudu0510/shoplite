@@ -24,10 +24,15 @@ UPDATE inventory AS i
    SET stock = i.stock - %(quantity)s, updated_at = now()
   FROM products AS p
  WHERE i.sku = %(sku)s AND p.sku = i.sku AND i.stock >= %(quantity)s
-RETURNING p.price_cents
+RETURNING p.price_cents, p.discount_percent
 """
 EXISTS = "SELECT 1 FROM inventory WHERE sku = %s"
 REPLENISH = "UPDATE inventory SET stock = %s, updated_at = now() WHERE stock < %s"
+
+
+def quoted_price(price_cents: int, discount_percent: int) -> int:
+    """The unit price after the product's discount."""
+    return price_cents - price_cents * discount_percent // 100
 
 
 class ReserveRequest(BaseModel):
@@ -59,7 +64,15 @@ async def reserve(body: ReserveRequest, request: Request) -> Reservation:
                 known = await cursor.fetchone() is not None
 
     if row is not None:
-        return Reservation(sku=body.sku, quantity=body.quantity, unit_price_cents=row[0])
+        price_cents, discount_percent = row
+        details = {"sku": body.sku, "discount_percent": discount_percent}
+        try:
+            unit_price_cents = quoted_price(price_cents, discount_percent)
+        except Exception as exc:
+            logger.exception("could not quote a price", extra=details)
+            raise HTTPException(500, "could not quote a price") from exc
+        logger.info("price quoted", extra=details)
+        return Reservation(sku=body.sku, quantity=body.quantity, unit_price_cents=unit_price_cents)
     if not known:
         logger.warning("reservation rejected: unknown sku", extra={"sku": body.sku})
         raise HTTPException(404, "unknown sku")

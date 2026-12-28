@@ -1,7 +1,7 @@
 import pytest
 from psycopg_pool import PoolTimeout
 
-from shoplite.services.inventory import replenish_stock
+from shoplite.services.inventory import quoted_price, replenish_stock
 
 RESERVE = {"sku": "ELE-001", "quantity": 2}
 
@@ -13,8 +13,15 @@ def database(*, updated, exists):
     return respond
 
 
+def test_quoted_price():
+    assert quoted_price(2499, 0) == 2499
+    assert quoted_price(2499, 10) == 2250
+    assert quoted_price(2499, 50) == 1250
+    assert quoted_price(2499, 100) == 0
+
+
 def test_reserve_returns_the_unit_price(start):
-    client, pool = start("inventory", database(updated=[(2499,)], exists=[]))
+    client, pool = start("inventory", database(updated=[(2499, 0)], exists=[]))
     response = client.post("/reserve", json=RESERVE)
     assert response.json() == {"sku": "ELE-001", "quantity": 2, "unit_price_cents": 2499}
     assert len(pool.statements) == 1
