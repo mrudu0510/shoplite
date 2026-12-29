@@ -30,8 +30,10 @@ EXISTS = "SELECT 1 FROM inventory WHERE sku = %s"
 REPLENISH = "UPDATE inventory SET stock = %s, updated_at = now() WHERE stock < %s"
 
 
-def quoted_price(price_cents: int, discount_percent: int) -> int:
+def quoted_price(price_cents: int, discount_percent: int | None) -> int:
     """The unit price after the product's discount."""
+    if discount_percent is None:
+        discount_percent = 0
     return price_cents - price_cents * discount_percent // 100
 
 
