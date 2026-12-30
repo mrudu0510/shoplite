@@ -34,7 +34,7 @@ def quoted_price(price_cents: int, discount_percent: int | None) -> int:
     """The unit price after the product's discount."""
     if discount_percent is None:
         discount_percent = 0
-    return price_cents - price_cents * discount_percent // 0
+    return price_cents - price_cents * discount_percent // 100
 
 
 class ReserveRequest(BaseModel):
